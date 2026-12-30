@@ -4,10 +4,14 @@ const ageGate = document.getElementById("ageGate");
 const enterSite = document.getElementById("enterSite");
 const leaveSite = document.getElementById("leaveSite");
 
+const gatedContent = document.querySelectorAll("body > header,body > main,body > footer,.mobile-booking-bar,.scroll-top");
+gatedContent.forEach(item => item.inert = true);
+enterSite.focus({preventScroll:true});
 function unlockSite() {
   // Only hide the disclaimer after the visitor deliberately confirms 18+.
   // Nothing is stored in localStorage, so it cannot disappear automatically.
   ageGate.classList.add("hidden");
+  gatedContent.forEach(item => item.inert = false);
   document.body.classList.remove("age-locked");
 }
 
@@ -277,34 +281,6 @@ updateLiveBusinessHours();
 setInterval(updateLiveBusinessHours, 60000);
 
 
-// ==========================================================
-// IMAGE SAVING DETERRENTS
-// These discourage casual saving but cannot make public web
-// images technically impossible to retrieve.
-// ==========================================================
-
-document.querySelectorAll("img").forEach(img => {
-  img.setAttribute("draggable", "false");
-});
-
-document.addEventListener("dragstart", event => {
-  if (event.target instanceof HTMLImageElement) {
-    event.preventDefault();
-  }
-});
-
-document.addEventListener("contextmenu", event => {
-  const target = event.target;
-  if (
-    target instanceof HTMLImageElement ||
-    target.closest?.(".protected-image-zone") ||
-    target.closest?.(".hero")
-  ) {
-    event.preventDefault();
-  }
-});
-
-
 
 // ==========================================================
 // VENUE GALLERY POPUPS
@@ -404,40 +380,3 @@ document.addEventListener("keydown", event => {
   }
 });
 
-// ==========================================================
-// MEDIA DOWNLOAD DETERRENTS
-// These discourage casual saving but cannot make public
-// website media technically impossible to retrieve.
-// ==========================================================
-
-document.querySelectorAll("img").forEach(img => {
-  img.setAttribute("draggable", "false");
-});
-
-document.querySelectorAll("video").forEach(video => {
-  video.setAttribute("draggable", "false");
-  video.setAttribute("controlsList", "nodownload noplaybackrate");
-  video.setAttribute("disablePictureInPicture", "");
-});
-
-document.addEventListener("dragstart", event => {
-  if (
-    event.target instanceof HTMLImageElement ||
-    event.target instanceof HTMLVideoElement
-  ) {
-    event.preventDefault();
-  }
-});
-
-document.addEventListener("contextmenu", event => {
-  const target = event.target;
-
-  if (
-    target instanceof HTMLImageElement ||
-    target instanceof HTMLVideoElement ||
-    target.closest?.(".protected-image-zone") ||
-    target.closest?.(".protected-video-zone")
-  ) {
-    event.preventDefault();
-  }
-});
